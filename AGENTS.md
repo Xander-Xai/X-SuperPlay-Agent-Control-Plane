@@ -1,6 +1,10 @@
 # X-SuperPlay Agent Control Plane — contributor guidance
 
-## Product boundary
+## Current adoption boundary (2026-12-02)
+
+This repository is a design/contract owner, not a mandatory runtime. Prefer existing open-source workspaces (including [Paseo](https://github.com/getpaseo/paseo) as a candidate) and native CLI/SDK capabilities. First validate an isolated real task, cross-client session, progress/cancel and exact-head evidence; preserve direct native access. Only implement a minimal adapter for a measured unmet requirement after explicit approval. The original fixed Codex controller, Claude/Antigravity worker roles, custom worktree manager and P1–P9 implementation sequence are historical design candidates, not an active implementation plan. They may be selectively reconsidered after evidence, not automatically started. Scope isolation, independent verification, authorization and exact-head acceptance remain requirements; no fixed agent role or new central service is mandatory. No deployment or runtime capability is claimed. Keep private portfolio data, links and operational details outside this public repository.
+
+## Historical product boundary and reference workflow
 
 This repository is an **Agent Control Plane**, not a model gateway.
 
@@ -10,7 +14,7 @@ It does not own provider API routing, subscription proxying, model aliases, or c
 
 ## Governing invariants
 
-1. **Codex controls and verifies; workers implement.** Codex may investigate or perform small bounded edits, but bulk implementation should be delegated when a worker is available.
+1. **Independent review is required; fixed controller/worker roles are optional.** Codex may investigate or perform small bounded edits, but bulk implementation should be delegated when a worker is available.
 2. **Agent delegation is not model routing.** `Codex -> Claude model` is not equivalent to `Codex -> Claude Code agent loop`.
 3. **One active task, one worktree.** Parallel workers must not share a mutable worktree.
 4. **Completion is evidence-driven.** Worker narrative is not acceptance evidence.
@@ -89,4 +93,4 @@ Read `docs/reference-projects.md` before implementing worker bridges or ChatGPT 
 
 ## Development order
 
-Follow `docs/roadmap.md`. Contracts and isolation precede autonomous multi-worker orchestration.
+Read the current adoption boundary above before any work. `docs/roadmap.md` is historical; do not activate implementation without an approved measured gap.

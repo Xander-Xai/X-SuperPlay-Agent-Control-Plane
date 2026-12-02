@@ -1,5 +1,11 @@
 # Development Roadmap
 
+## Current adoption boundary (2026-12-02)
+
+This repository is a design/contract owner, not a mandatory runtime. Prefer existing open-source workspaces (including [Paseo](https://github.com/getpaseo/paseo) as a candidate) and native CLI/SDK capabilities. First validate an isolated real task, cross-client session, progress/cancel and exact-head evidence; preserve direct native access. Only implement a minimal adapter for a measured unmet requirement after explicit approval. The original fixed Codex controller, Claude/Antigravity worker roles, custom worktree manager and P1–P9 implementation sequence are historical design candidates, not an active implementation plan. They may be selectively reconsidered after evidence, not automatically started. Scope isolation, independent verification, authorization and exact-head acceptance remain requirements; no fixed agent role or new central service is mandatory. No deployment or runtime capability is claimed. Keep private portfolio data, links and operational details outside this public repository.
+
+> All phases below are retained as historical candidates; no implementation phase is active.
+
 Status: **authoritative implementation plan**
 
 ## Objective
