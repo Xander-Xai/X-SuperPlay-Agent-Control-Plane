@@ -4,7 +4,11 @@ Evidence-driven orchestration for AI-native software development.
 
 This project coordinates planning, task dispatch, isolated implementation workers, evidence collection, and exact-head acceptance. It is intentionally **not** a model/API gateway.
 
-## Product objective
+## Current adoption boundary (2026-12-02)
+
+This repository is a design/contract owner, not a mandatory runtime. Prefer existing open-source workspaces (including [Paseo](https://github.com/getpaseo/paseo) as a candidate) and native CLI/SDK capabilities. First validate an isolated real task, cross-client session, progress/cancel and exact-head evidence; preserve direct native access. Only implement a minimal adapter for a measured unmet requirement after explicit approval. The original fixed Codex controller, Claude/Antigravity worker roles, custom worktree manager and P1–P9 implementation sequence are historical design candidates, not an active implementation plan. They may be selectively reconsidered after evidence, not automatically started. Scope isolation, independent verification, authorization and exact-head acceptance remain requirements; no fixed agent role or new central service is mandatory. No deployment or runtime capability is claimed. Keep private portfolio data, links and operational details outside this public repository.
+
+## Historical product objective (candidate, not activated)
 
 Build a development control plane in which:
 
@@ -153,7 +157,7 @@ The initial architecture is informed by these projects. They are **references, n
 
 See [`docs/reference-projects.md`](docs/reference-projects.md) for the adoption matrix and what should or should not be copied from each project.
 
-## Development phases
+## Historical development phases (frozen candidates)
 
 ```text
 P0  Architecture, governance, reference inventory
@@ -168,7 +172,7 @@ P8  Cross-plane failure isolation, recovery, audit, operations
 P9  Exact-head end-to-end acceptance and post-merge retest
 ```
 
-The authoritative task breakdown and gates live in [`docs/roadmap.md`](docs/roadmap.md).
+The historical candidate task breakdown and gates live in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Completion gate
 
@@ -209,7 +213,7 @@ The initial design was extracted from architecture work previously recorded in `
 
 This public note defines technical responsibilities only. Any private portfolio registry or business operation remains outside this repository; there is no claim that other privately managed systems are accessible, commercialized, or operational.
 
-- **Owns:** software engineering coding-agent task orchestration, isolation, structured evidence and exact-head acceptance.
+- **Owns:** technical contracts for coding-agent orchestration, isolation, structured evidence and exact-head acceptance; adapters only for verified gaps.
 - **Outputs:** isolated worker execution + technical evidence; project-specific development steps.
 - **Does not own:** not a business digital workforce, revenue/contract system, model API gateway, or production proof for external clients.
 - **Public interfaces and handoff:** [Customer-Service AI Agent](https://github.com/Xander-Xai/Customer-Service-AI-Agent) owns its own application runtime and evidence; [Global Edge](https://github.com/Xander-Xai/X-SuperPlay-Global-Edge) separately owns edge/network reference components.
