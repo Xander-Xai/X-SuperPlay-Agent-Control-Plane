@@ -242,7 +242,7 @@ task_intent_enum
 
 ### What not to inherit blindly
 
-- our desired default is **Codex controller -> Claude worker**, not symmetric uncontrolled delegation;
+- the historical default was Codex controller -> Claude worker; current design uses replaceable roles with bounded, non-recursive delegation;
 - automatic retries must never replay an implementation turn whose outcome is unknown;
 - review/implementation roles remain governed by Task Contract and acceptance policy.
 
@@ -381,7 +381,7 @@ CodexBridge connects ChatGPT Web/Developer Mode to bounded local repository cont
 
 ### Target adaptation
 
-Use `.ai-control/` rather than `.ai-bridge/`, and route execution through the Codex controller rather than directly to an unrestricted worker.
+Use `.ai-control/` rather than `.ai-bridge/`, and route execution through the authorized controller rather than directly to an unrestricted worker.
 
 Priority: **HIGH**.
 
