@@ -4,13 +4,17 @@
 
 This repository is an **Agent Control Plane**, not a model gateway.
 
-It owns planning handoff, Codex control/acceptance, CLI worker delegation, Git worktree isolation, structured evidence, and exact-head promotion gates.
+It owns planning handoff, owner-controlled coordination/acceptance, CLI worker delegation, Git worktree isolation, structured evidence, and exact-head promotion gates.
 
 It does not own provider API routing, subscription proxying, model aliases, or credential aggregation.
 
+
+
+> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. Existing ecosystem E1 is READY/PAUSED; no implementation is authorized by this document. [Ecosystem research §11 (candidate)](https://github.com/Xander-Xai/X-SuperPlay-Personal-OS/blob/governance/self-hosted-agent-os-20261207/docs/research/2026-12-04-deepseek-harness-ecosystem-adversarial-review.md).
+
 ## Governing invariants
 
-1. **Codex controls and verifies; workers implement.** Codex may investigate or perform small bounded edits, but bulk implementation should be delegated when a worker is available.
+1. **Roles are not products.** The controller coordinates; workers implement; an independent reviewer verifies. Small bounded tasks may use native tools directly. Never require a commercial hosted Agent or build delegation solely for abstraction.
 2. **Agent delegation is not model routing.** `Codex -> Claude model` is not equivalent to `Codex -> Claude Code agent loop`.
 3. **One active task, one worktree.** Parallel workers must not share a mutable worktree.
 4. **Completion is evidence-driven.** Worker narrative is not acceptance evidence.
@@ -24,19 +28,19 @@ It does not own provider API routing, subscription proxying, model aliases, or c
 ## Target control flow
 
 ```text
-ChatGPT Web plan
+Planner artifact
       |
       v
-Codex controller
+Autonomous controller
       |
-      +--> Task Contract --> isolated worktree --> Claude Code worker
-      +--> Task Contract --> isolated worktree --> Antigravity worker
+      +--> Task Contract --> isolated worktree --> Worker A
+      +--> Task Contract --> isolated worktree --> Worker B
       |
       v
 Evidence Bundle
       |
       v
-Codex exact-head acceptance
+Independent exact-head acceptance
       |
       +--> PASS -> promote -> post-merge retest
       +--> REJECT -> bounded remediation
@@ -65,7 +69,7 @@ cancel(run_id)
 collect(run_id) -> Evidence Bundle
 ```
 
-Worker-specific behavior belongs under `workers/<kind>/`. Controller code must not depend on Claude- or Antigravity-specific output formats once the adapter has normalized them.
+Worker-specific behavior belongs under `workers/<kind>/`. Controller code must not depend on vendor-specific output formats once the adapter has normalized them.
 
 ## Git/worktree rule
 
@@ -85,8 +89,12 @@ A successful worker process exit is not a PASS. Acceptance must evaluate at leas
 
 ## Reference projects
 
-Read `docs/reference-projects.md` before implementing worker bridges or ChatGPT handoff. Do not blindly copy an entire project because one pattern is useful.
+Read `docs/reference-projects.md` before implementing worker adapters or planning handoff. Do not blindly copy an entire project because one pattern is useful.
 
 ## Development order
 
 Follow `docs/roadmap.md`. Contracts and isolation precede autonomous multi-worker orchestration.
+
+
+## Autonomy and event boundary
+Use native persisted run state and owner issue references, not a competing task database. Wait without holding a model/worker; resume only after current authorization, task revision, budget and event dedupe/reconciliation checks. Worktree is not a security sandbox. Stop if native tools meet the approved task; E1 remains paused. Do not invent new schemas or implement from this design-only change.
