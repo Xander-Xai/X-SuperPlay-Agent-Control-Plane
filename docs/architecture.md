@@ -6,12 +6,16 @@ X-SuperPlay Agent Control Plane coordinates planning, bounded task dispatch, iso
 
 It is deliberately separate from any model/API gateway. Worker model access may be native/direct or routed through an external gateway, but the control plane must remain usable without such a gateway.
 
+
+
+> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. Existing ecosystem E1 is READY/PAUSED; no implementation is authorized by this document. [Ecosystem research §11 (candidate)](https://github.com/Xander-Xai/X-SuperPlay-Personal-OS/blob/governance/self-hosted-agent-os-20261207/docs/research/2026-12-04-deepseek-harness-ecosystem-adversarial-review.md).
+
 ## Plane model
 
 ```text
-Planning Plane   - ChatGPT Web
-Control Plane    - Codex controller/reviewer
-Execution Plane  - Claude Code / Antigravity / future CLI workers
+Planning Plane   - provider-neutral plan artifacts
+Control Plane    - Autonomous controller / independent reviewer
+Execution Plane  - qualified replaceable native workers
 Evidence Plane   - Task/Evidence/Acceptance artifacts + Git identity
 Survival Plane   - native Codex / Claude Code / official Antigravity CLI
 ```
@@ -24,14 +28,14 @@ The first four planes may improve automation. The Survival Plane is the escape h
 User requirement
       |
       v
-ChatGPT Web planning
+Provider-neutral planning
       |
       v
 .ai-control/current-plan.md
 .ai-control/acceptance.yaml
       |
       v
-Codex controller
+Autonomous controller
       |
       +--> validate plan revision
       +--> inspect repository/base SHA
@@ -41,7 +45,7 @@ Codex controller
       +-------------------+-------------------+
       |                                       |
       v                                       v
-Claude Code worker                      Antigravity worker
+Worker A                      Worker B
       |                                       |
       v                                       v
 isolated task worktree                 isolated task worktree
@@ -52,7 +56,7 @@ isolated task worktree                 isolated task worktree
                     Evidence Bundle
                           |
                           v
-                    Codex reviewer
+                    Independent reviewer
                           |
                 +---------+---------+
                 |                   |
@@ -112,7 +116,7 @@ Evidence required for acceptance. Full LLM transcripts are optional diagnostics,
 
 ## Role model
 
-### ChatGPT Web — Architect / Planner
+### Architect / Planner (replaceable role)
 
 Responsibilities:
 
@@ -125,7 +129,7 @@ Responsibilities:
 
 The bridge should expose only controlled repository context and planning artifacts. It should not grant unrestricted machine control.
 
-### Codex — Controller / Acceptance Reviewer
+### Autonomous Controller / Independent Reviewer
 
 Responsibilities:
 
@@ -139,7 +143,7 @@ Responsibilities:
 - return PASS/REJECT and bounded remediation;
 - promote only accepted artifacts.
 
-### Claude Code — Primary Implementation Worker
+### Implementation Worker (Claude Code is a historical adapter example)
 
 Responsibilities:
 
@@ -151,7 +155,7 @@ Responsibilities:
 
 The intended adapter wraps the full Claude Code agent loop via its official non-interactive CLI behavior rather than exposing only low-level tool primitives.
 
-### Antigravity — Secondary Independent Worker
+### Independent Worker (Antigravity is a historical adapter example)
 
 Responsibilities may include:
 
@@ -277,3 +281,7 @@ if an optional external model gateway fails:
 ## External integration boundary
 
 This project may integrate with a separately maintained model-access gateway, but only through an explicit adapter/configuration boundary. Model/provider routing, credential namespaces, API health, and subscription proxying do not belong in this repository.
+
+
+## Persistent, event-driven design (candidate only)
+Owner goal/authority stays in Personal-OS and the responsible domain. One logical task can refer to multiple native runs; session is not task identity. When waiting for CI/approval/node availability, persist the native run reference, task/plan revision, event filter, authorization and expiry, release the worker and wake only on a matching deduplicated event. Reconcile unknown side effects before retry; recheck permissions, node, revision and budget on resume. Cancellation/revocation overrides wakeup; stale events cannot dispatch. Aggregate Activity from native sources and original issue/evidence references, display UNKNOWN on missing access. Workspace keeps scoped input, outputs and recovery refs; use actual sandbox/network controls for isolation, not Git worktree alone. A self-managed node is selected by capability, data location, connectivity, budget and policy. No commercial hosted Agent is required. Test a single approved native path first; no new scheduler/database if already sufficient.
