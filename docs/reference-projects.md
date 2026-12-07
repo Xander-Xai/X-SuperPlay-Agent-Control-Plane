@@ -1,9 +1,9 @@
 # Reference Projects and Adoption Matrix
 
 Status: **authoritative benchmark/reference inventory for Agent Control development**  
-Last reviewed: 2026-09-05
+Last reviewed: 2026-09-05 (historical project inventory; 2026-12-07 autonomy decision below)
 
-The projects below are design references for the two Agent Control requirements:
+The historical projects below are design references for the original product-specific proposals, not current product requirements:
 
 1. **Codex controls/reviews while Claude Code and other agents execute**;
 2. **ChatGPT Web performs high-level planning/review and hands bounded artifacts to local execution**.
@@ -694,3 +694,7 @@ Plan bridge acceptance should eventually test:
 - remote planning tools directly owning unrestricted local execution;
 - automatic replay of unknown-outcome implementation turns;
 - a lowest-common-denominator adapter that discards useful native worker events.
+
+
+## 2026-12-07 reference-only commercial product patterns
+[Dots](https://openai.com/index/introducing-dots/), [Work/Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), [Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud), [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) and [Codex sandbox](https://openai.com/index/inside-the-codex-sandbox/) are research-only (public documentation checked 2026-12-07). Extract persistent goal/task references, event subscriptions and worker release, isolated workspace, independent review and owner control. Do not adopt hosted Agent dependencies, proprietary state, product-bound role or internal APIs. Native/self-hosted first; optional adapter subject to license/permission, exact evidence and proven gap. Older named product examples/priority are historical; current roadmap and ecosystem E1 pause supersede adoption. No implementation tested.
