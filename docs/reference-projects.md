@@ -1,9 +1,9 @@
 # Reference Projects and Adoption Matrix
 
 Status: **authoritative benchmark/reference inventory for Agent Control development**  
-Last reviewed: 2026-09-05
+Last reviewed: 2026-09-05 (historical project inventory; 2026-12-07 autonomy decision below)
 
-The projects below are design references for the two Agent Control requirements:
+The historical projects below are design references for the original product-specific proposals, not current product requirements:
 
 1. **Codex controls/reviews while Claude Code and other agents execute**;
 2. **ChatGPT Web performs high-level planning/review and hands bounded artifacts to local execution**.
@@ -242,7 +242,7 @@ task_intent_enum
 
 ### What not to inherit blindly
 
-- our desired default is **Codex controller -> Claude worker**, not symmetric uncontrolled delegation;
+- the historical default was Codex controller -> Claude worker; current design uses replaceable roles with bounded, non-recursive delegation;
 - automatic retries must never replay an implementation turn whose outcome is unknown;
 - review/implementation roles remain governed by Task Contract and acceptance policy.
 
@@ -381,7 +381,7 @@ CodexBridge connects ChatGPT Web/Developer Mode to bounded local repository cont
 
 ### Target adaptation
 
-Use `.ai-control/` rather than `.ai-bridge/`, and route execution through the Codex controller rather than directly to an unrestricted worker.
+Use `.ai-control/` rather than `.ai-bridge/`, and route execution through the authorized controller rather than directly to an unrestricted worker.
 
 Priority: **HIGH**.
 
@@ -592,7 +592,7 @@ If a worker/bridge dies after dispatch, do not auto-replay an implementation pro
 
 ## Planning bridge trust profile
 
-The ChatGPT bridge should support progressively stronger profiles:
+If an independently approved optional planning bridge is required, the historical ChatGPT example illustrates progressively stronger profiles:
 
 ```text
 plan-readonly
@@ -670,18 +670,18 @@ Plan bridge acceptance should eventually test:
 - ChatGPT MCP repository-context and plan-handoff patterns;
 - loopback/tunnel/auth operational hardening.
 
-## Build locally and keep authoritative
+## Project-owned semantics (only implement proven gaps)
 
 - Task Contract schema;
 - Evidence Bundle schema;
 - Acceptance Result schema;
 - plan revision semantics;
-- one-task-one-worktree manager;
+- one-task-one-worktree ownership semantics (reuse native manager if sufficient);
 - base/head SHA checks;
 - scope overlap/dependency graph;
 - delegation graph/cycle policy;
 - drift detection;
-- Codex acceptance policy;
+- independent acceptance policy (provider-neutral);
 - post-merge verification policy.
 
 ## Do not adopt
@@ -694,3 +694,7 @@ Plan bridge acceptance should eventually test:
 - remote planning tools directly owning unrestricted local execution;
 - automatic replay of unknown-outcome implementation turns;
 - a lowest-common-denominator adapter that discards useful native worker events.
+
+
+## 2026-12-07 reference-only commercial product patterns
+[Dots](https://openai.com/index/introducing-dots/), [Work/Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), [Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud), [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) and [Codex sandbox](https://openai.com/index/inside-the-codex-sandbox/) are research-only (public documentation checked 2026-12-07). Extract persistent goal/task references, event subscriptions and worker release, isolated workspace, independent review and owner control. Do not adopt hosted Agent dependencies, proprietary state, product-bound role or internal APIs. Native/self-hosted first; optional adapter subject to license/permission, exact evidence and proven gap. Older named product examples/priority are historical; current roadmap and implementation pause supersede adoption. No implementation tested.
