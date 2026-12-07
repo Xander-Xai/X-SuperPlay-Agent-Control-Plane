@@ -4,6 +4,10 @@ Status: **design contract for implementation**
 
 The control plane must converge on machine-readable contracts. The examples below define semantics; implementation should formalize them under `schemas/` and validate them in tests.
 
+
+
+> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. Existing ecosystem E1 is READY/PAUSED; no implementation is authorized by this document. [Ecosystem research §11 (candidate)](https://github.com/Xander-Xai/X-SuperPlay-Personal-OS/blob/governance/self-hosted-agent-os-20261207/docs/research/2026-12-04-deepseek-harness-ecosystem-adversarial-review.md).
+
 ## 1. Task Contract
 
 ```yaml
@@ -14,7 +18,7 @@ objective: >-
   Implement the specified bounded change.
 
 worker:
-  kind: claude-code
+  kind: <qualified-adapter-kind>
   profile: default
 
 scope:
@@ -65,7 +69,7 @@ expected_evidence:
 ```yaml
 worker_run_id: <id>
 task_id: TASK-003
-worker_kind: claude-code
+worker_kind: <qualified-adapter-kind>
 phase: queued | launching | running | collecting | completed | failed | cancelled
 worktree: <canonical path>
 base_sha: <sha>
@@ -126,12 +130,12 @@ verdict: PASS | REJECT | BLOCKED
 failed_gates: []
 required_remediation: []
 reviewed_at: <timestamp>
-reviewer: codex
+reviewer: <independent-reviewer-id>
 ```
 
 ### Acceptance gates
 
-Codex must verify at least:
+The independent reviewer must verify at least:
 
 ```text
 scope
@@ -229,3 +233,7 @@ acceptance_result_valid_example_pass
 reviewed_head_sha_required
 invalid_verdict_rejected
 ```
+
+
+## 9. Cross-session and event semantics (design candidate; no schema promotion)
+Reuse existing Task Contract, Run, Evidence and Acceptance identities; link the original owner issue/task and goal only by reference. Run/session identity is distinct from logical task; multiple runs may belong to one task. Native executor owns its run state. A waiting run/reference needs an event filter, dedupe key, plan/authorization revision, expiry and resume/reconciliation evidence only where the native executor lacks them. Do not add a parallel lifecycle or force new required fields before approved trial. On wake recheck permissions, task freshness, budget, node and known side effects; reject duplicate/stale events, cancel/revoke during wait, never auto-replay unknown outcome. Evidence records native run identity and exact artifact; completion requires independent verification, not process exit. Workspace is scoped; secrets excluded; approval cannot be self-issued by the model. Acceptance includes no-hosted-agent dependency, restart/cancel/revoke/duplicate-event negatives and safe native fallback. All NOT_RUN.
