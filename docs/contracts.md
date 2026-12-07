@@ -6,7 +6,7 @@ The control plane must converge on machine-readable contracts. The examples belo
 
 
 
-> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. Existing ecosystem E1 is READY/PAUSED; no implementation is authorized by this document. [Ecosystem research §11 (candidate)](https://github.com/Xander-Xai/X-SuperPlay-Personal-OS/blob/governance/self-hosted-agent-os-20261207/docs/research/2026-12-04-deepseek-harness-ecosystem-adversarial-review.md).
+> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. This design does not authorize implementation.
 
 ## 1. Task Contract
 
