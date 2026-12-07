@@ -10,7 +10,7 @@ It does not own provider API routing, subscription proxying, model aliases, or c
 
 
 
-> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. Existing ecosystem E1 is READY/PAUSED; no implementation is authorized by this document. [Ecosystem research §11 (candidate)](https://github.com/Xander-Xai/X-SuperPlay-Personal-OS/blob/governance/self-hosted-agent-os-20261207/docs/research/2026-12-04-deepseek-harness-ecosystem-adversarial-review.md).
+> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. This design does not authorize implementation.
 
 ## Governing invariants
 
@@ -97,4 +97,4 @@ Follow `docs/roadmap.md`. Contracts and isolation precede autonomous multi-worke
 
 
 ## Autonomy and event boundary
-Use native persisted run state and owner issue references, not a competing task database. Wait without holding a model/worker; resume only after current authorization, task revision, budget and event dedupe/reconciliation checks. Worktree is not a security sandbox. Stop if native tools meet the approved task; E1 remains paused. Do not invent new schemas or implement from this design-only change.
+Use native persisted run state and owner issue references, not a competing task database. Wait without holding a model/worker; resume only after current authorization, task revision, budget and event dedupe/reconciliation checks. Worktree is not a security sandbox. Stop if native tools meet the approved task; Implementation remains unapproved. Do not invent new schemas or implement from this design-only change.
