@@ -6,7 +6,7 @@ This project coordinates planning, task dispatch, isolated implementation worker
 
 
 
-> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. Existing ecosystem E1 is READY/PAUSED; no implementation is authorized by this document. [Ecosystem research §11 (candidate)](https://github.com/Xander-Xai/X-SuperPlay-Personal-OS/blob/governance/self-hosted-agent-os-20261207/docs/research/2026-12-04-deepseek-harness-ecosystem-adversarial-review.md).
+> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. This design does not authorize implementation.
 
 ## Product objective
 
@@ -199,4 +199,4 @@ Completion claims without exact artifact identity, test evidence, scope evidence
 The initial design was extracted from architecture work previously recorded in `yandexuanxuan/codex-proxy-suite` PR #25, merged as commit `70eba44917fcfd9000491dd6ebbd52b54abb0140`. This repository is now the intended authoritative home for Agent Control Plane work; the source repository should remain focused on model access only.
 
 
-Existing historical reference projects and adapter examples are retained as evidence, not a mandatory build plan. Follow the ecosystem E1-B native-first comparison; stop custom dispatcher development when existing tools suffice.
+Existing historical reference projects and adapter examples are retained as evidence, not a mandatory build plan. Run a bounded native-first comparison; stop custom dispatcher development when existing tools suffice.
