@@ -24,14 +24,14 @@ Build an owner-controlled, self-hosted-capable development coordination plane. P
                   +-------------------------+
                   | Agent Control Plane     |
                   |                         |
-                  | Codex Controller        |
+                  | Autonomous Controller   |
                   | task / dispatch / state |
                   +-----------+-------------+
                               |
                 +-------------+-------------+
                 |                           |
                 v                           v
-       Claude Code Worker          Antigravity Worker
+       Qualified Worker A          Qualified Worker B
           (native adapter)          (native adapter)
                 |                           |
                 +-------------+-------------+
@@ -57,7 +57,7 @@ This repository owns:
 
 - Provider-neutral planning-artifact handoff;
 - Autonomous controller / independent reviewer workflow;
-- Worker A delegation;
+- qualified native worker delegation;
 - adapter capability and permission boundaries;
 - generic CLI worker contracts;
 - one-task-one-worktree isolation;
@@ -93,8 +93,8 @@ Planner artifact
    v
 Autonomous controller
    |
-   +--> TASK-001 -> worktree/TASK-001 -> Claude Code
-   +--> TASK-002 -> worktree/TASK-002 -> Antigravity
+   +--> TASK-001 -> worktree/TASK-001 -> Worker A
+   +--> TASK-002 -> worktree/TASK-002 -> Worker B (if needed)
    |
    v
 Evidence Bundles
@@ -166,7 +166,7 @@ The authoritative task breakdown and gates live in [`docs/roadmap.md`](docs/road
 
 ## Completion gate
 
-This project is not complete merely because Codex can call a Claude model or execute `claude` once.
+Model routing or launching one worker process alone does not establish successful delegation or acceptance.
 
 ```text
 AGENT_CONTROL_COMPLETE =
