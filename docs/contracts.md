@@ -4,6 +4,10 @@ Status: **design contract for implementation**
 
 The control plane must converge on machine-readable contracts. The examples below define semantics; implementation should formalize them under `schemas/` and validate them in tests.
 
+
+
+> **2026-12-07 autonomy decision (owner-confirmed direction; implementation NOT_RUN):** Dots, Work and Codex Cloud are research references only, never required runtime/hosted controller/worker/state source. Own the control and data plane; reuse mature self-hosted/native tools first. Optional model/CLI adapters require separate authorization and can be replaced. This design does not authorize implementation.
+
 ## 1. Task Contract
 
 ```yaml
@@ -14,7 +18,7 @@ objective: >-
   Implement the specified bounded change.
 
 worker:
-  kind: claude-code
+  kind: <qualified-adapter-kind>
   profile: default
 
 scope:
@@ -65,8 +69,8 @@ expected_evidence:
 ```yaml
 worker_run_id: <id>
 task_id: TASK-003
-worker_kind: claude-code
-phase: queued | launching | running | collecting | completed | failed | cancelled
+worker_kind: <qualified-adapter-kind>
+phase: queued | launching | running | collecting | completed | failed | cancelled # native example, not a new global enum
 worktree: <canonical path>
 base_sha: <sha>
 started_at: <timestamp>
@@ -82,7 +86,7 @@ Process success and task acceptance are separate concepts.
 ```yaml
 task_id: TASK-003
 plan_revision: PLAN-2026-09-05-r1
-worker_kind: claude-code
+worker_kind: <qualified-adapter-kind>
 worker_run_id: <id>
 base_sha: <sha>
 head_sha: <sha>
@@ -126,12 +130,12 @@ verdict: PASS | REJECT | BLOCKED
 failed_gates: []
 required_remediation: []
 reviewed_at: <timestamp>
-reviewer: codex
+reviewer: <independent-reviewer-id>
 ```
 
 ### Acceptance gates
 
-Codex must verify at least:
+The independent reviewer must verify at least:
 
 ```text
 scope
@@ -229,3 +233,25 @@ acceptance_result_valid_example_pass
 reviewed_head_sha_required
 invalid_verdict_rejected
 ```
+
+
+## 9. Cross-session and event semantics (design candidate; no schema promotion)
+Reuse existing Task Contract, Run, Evidence and Acceptance identities; link the original owner issue/task and goal only by reference. Run/session identity is distinct from logical task; multiple runs may belong to one task. Native executor owns its run state. A waiting run/reference needs an event filter, dedupe key, plan/authorization revision, expiry and resume/reconciliation evidence only where the native executor lacks them. Do not add a parallel lifecycle or force new required fields before approved trial. On wake recheck permissions, task freshness, budget, node and known side effects; reject duplicate/stale events, cancel/revoke during wait, never auto-replay unknown outcome. Evidence records native run identity and exact artifact; completion requires independent verification, not process exit. Workspace is scoped; secrets excluded; approval cannot be self-issued by the model. Acceptance includes no-hosted-agent dependency, restart/cancel/revoke/duplicate-event negatives and safe native fallback. All NOT_RUN.
+
+
+## 10. Goal reference and policy decision (conceptual examples, NOT_RUN)
+A goal belongs to its owner/domain; use an existing authoritative goal/task reference. This illustrative example is not a new schema or authorization.
+```yaml
+goal: Deliver an accepted, bounded project improvement
+owner: human
+priority: high
+status: active
+responsible_system: originating_project
+success_criteria: [independently verified acceptance]
+allowed_actions: [inspect scoped files, run approved tests]
+approval_required: [publish changes, expand scope]
+stop_conditions: [owner pause, accepted result, goal revision]
+```
+A goal revision invalidates stale dispatch: stop new runs, revalidate linked task scope, permission, budget and acceptance, cancel revocable runs and reconcile unknown effects. Pause, cancel, failed, unknown and accepted outcomes are distinct. Resume only with current authorization. No central goal store or mandatory new fields.
+
+Policy example: deterministic identity/scope/resource/data/risk/budget/expiry checks first. Explicit prohibition or invalid authorization → DENY; authorized low-risk deterministic pass → ALLOW; ambiguous/high-risk → REVIEW by an independent reviewer and the required human approver. Review cannot override a hard deny. Bind approval to action/target/version/expiry, recheck at execution, deny or hold on revocation/unknown. Negative cases: stale approval, unauthorized path, event after cancel, duplicate event, unknown effect and attempted reviewer self-authorization. Do not replace deterministic checks with model judgment or require two models for every action.
