@@ -1,20 +1,22 @@
 # Development Roadmap
 
-Status: **authoritative implementation plan**
+Status: **conditional design roadmap; implementation NOT_RUN**
+
+> 2026-12-07 superseding direction: ecosystem E1-B native-first comparison and budget gate take precedence over historical P0–P9 product-specific examples and gate names. Named adapter test cases below are applicable only if that adapter is selected, not mandatory completion prerequisites. No E1 activation.
 
 ## Objective
 
-Implement an evidence-driven Agent Control Plane in which ChatGPT Web performs planning/review, Codex controls and accepts work, Claude Code is the primary implementation worker, Antigravity is an independent official-CLI worker, and every task is isolated and reviewable by exact Git identity.
+Implement only the proven gaps in an owner-controlled, self-hosted-capable Agent Control Plane. Planner, controller, worker and independent reviewer are replaceable roles; every engineering task is isolated and reviewable by exact Git identity. Dots, Work and Codex Cloud are research-only and not dependencies. E1 remains READY/PAUSED.
 
 ## Requirement set
 
 This repository owns the following requirements:
 
-1. Codex acts as controller and acceptance reviewer.
-2. Claude Code performs most implementation work as a real agent loop.
-3. Codex can explicitly delegate bounded tasks to Claude Code.
-4. Antigravity can be used as an independent worker through official CLI/headless execution.
-5. ChatGPT Web performs high-level project planning/review and hands plans to local execution through repository artifacts rather than repeated full-context copy/paste.
+1. Owner-controlled coordination and independent acceptance; no product-bound role.
+2. One qualified native worker first, with scoped execution.
+3. Bounded delegation through existing native tools or a minimal adapter only if needed.
+4. Additional adapter only for a proven capability/replacement gap.
+5. Provider-neutral planning artifacts, without a required hosted bridge.
 6. Parallel workers are isolated by Git worktree and dependency/scope controls.
 7. Completion is based on structured evidence and exact-head verification.
 8. Failure of this project does not disable native Codex, Claude Code, or official Antigravity CLI.
@@ -24,9 +26,9 @@ This repository owns the following requirements:
 ```text
 A. this repository = Agent Control Plane
 B. it is not a model/API gateway
-C. Codex = controller / dispatcher / acceptance reviewer
-D. Claude Code = primary implementation worker
-E. official Antigravity CLI = secondary independent worker
+C. controller / dispatcher / independent reviewer are roles, not products
+D. first qualified worker selected by evidence
+E. additional native adapter optional, no mandatory commercial product
 F. Task Contract / Evidence Bundle / Acceptance Result are project-owned contracts
 G. one active task = one isolated worktree
 H. parallel tasks require scope/dependency compatibility
@@ -138,9 +140,9 @@ scope_violation_detected
 
 ---
 
-# P3 — Claude Code worker adapter
+# P3 — First qualified native worker (historical Claude Code example)
 
-Initial primary worker uses official Claude Code non-interactive/headless behavior.
+Select an approved native worker by actual E1-B evidence; official Claude Code headless behavior is only a historical adapter example.
 
 Reference projects:
 
@@ -191,9 +193,9 @@ claude_exit_zero_not_auto_accept
 
 ---
 
-# P4 — Codex controller and reviewer
+# P4 — Controller and independent reviewer
 
-Implement controller state machine:
+Reuse the native controller lifecycle; implement only missing capabilities:
 
 ```text
 PLANNED
@@ -219,10 +221,10 @@ Controller responsibilities:
 ### Acceptance
 
 ```text
-codex_controller_dispatch_pass
+controller_dispatch_pass
 codex_can_delegate_real_claude_agent_loop
 codex_does_not_need_to_bulk_implement_delegated_task
-codex_exact_head_acceptance_pass
+independent_exact_head_acceptance_pass
 worker_narrative_cannot_override_failed_gate
 reject_generates_bounded_remediation
 blocked_state_truthful
@@ -266,7 +268,7 @@ base_identity_drift_detected
 
 ---
 
-# P6 — Antigravity official-CLI worker
+# P6 — Optional second native adapter (historical Antigravity example)
 
 Primary reference:
 
@@ -302,7 +304,7 @@ no_account_rotation_evasion
 
 ---
 
-# P7 — ChatGPT Web planning bridge
+# P7 — Provider-neutral planning handoff (historical Web bridge examples)
 
 Primary reference:
 
@@ -312,7 +314,7 @@ Secondary reference:
 
 - `Dalomeve/codex-chatgpt-bridge`
 
-Initial bridge scope is deliberately narrow.
+Prefer local artifact handoff; a bridge is optional, never a hosted product requirement.
 
 Target artifacts:
 
@@ -328,12 +330,12 @@ Target artifacts:
 
 Principles:
 
-- ChatGPT receives selected/bounded repository context;
+- Planner receives selected/bounded repository context;
 - bridge defaults to read-mostly;
 - writes are restricted to planning/control artifacts initially;
 - full conversation transcript is not the source of truth;
 - plan has explicit revision/hash;
-- Codex consumes exact plan revision;
+- Controller consumes exact plan revision;
 - execution evidence links back to plan/task identity;
 - remote planning bridge does not silently invoke unrestricted local workers;
 - local controller remains the execution authority.
@@ -401,9 +403,9 @@ End-to-end scenario:
 plan revision
    -> Task Contract
    -> isolated worktree
-   -> Claude/Antigravity worker
+   -> qualified native worker
    -> Evidence Bundle
-   -> Codex review at exact head
+   -> independent review at exact head
    -> PASS
    -> merge/promote
    -> post-merge exact main retest
@@ -434,19 +436,19 @@ AND acceptance_result_schema_pass
 AND one_task_one_worktree_pass
 AND parallel_worktree_isolation_pass
 AND base_sha_pin_pass
-AND claude_code_worker_pass
-AND codex_controller_dispatch_pass
-AND codex_exact_head_acceptance_pass
+AND qualified_worker_pass
+AND controller_dispatch_pass
+AND independent_exact_head_acceptance_pass
 AND parallel_scope_dependency_control_pass
 AND task_and_review_drift_protection_pass
-AND antigravity_official_cli_worker_pass
-AND chatgpt_web_plan_handoff_pass
+AND required_adapter_capabilities_pass
+AND provider_neutral_plan_handoff_pass
 AND evidence_not_transcript_is_completion_basis
 AND reject_remediation_scope_preserved
 AND external_model_gateway_optional
-AND native_codex_survival_independent
-AND native_claude_survival_independent
-AND official_agy_survival_independent
+AND native_tool_survival_independent
+AND no_hosted_agent_dependency
+AND cancel_revoke_reconcile_pass
 AND post_merge_exact_head_retest_pass
 ```
 
@@ -454,15 +456,15 @@ AND post_merge_exact_head_retest_pass
 
 The project is **not complete** if any of these are true:
 
-- Codex can call a Claude model but cannot delegate to the Claude Code agent loop;
+- a claimed worker delegation is merely model routing, without native run evidence;
 - multiple active workers edit one shared mutable worktree;
 - worker exit code or narrative is treated as acceptance;
 - task base/head identity is not recorded;
 - acceptance reviews a different SHA from the promoted artifact;
 - REJECT causes unbounded new work instead of scoped remediation;
-- ChatGPT handoff requires manually copying the entire conversation as authoritative context;
+- planning handoff requires a full conversation or a commercial hosted product as authoritative context;
 - plan revisions can change without invalidating/revalidating in-flight tasks;
-- Antigravity worker requires an unofficial subscription proxy;
+- a selected worker requires an unauthorized proxy or permission bypass;
 - control-plane failure disables native Codex/Claude/agy;
 - dangerous permission bypass or quota-evasion behavior is required for normal operation.
 
@@ -474,14 +476,22 @@ Final acceptance report must include:
 - implementation file list;
 - schema validation output;
 - worktree/scope isolation output;
-- Claude worker end-to-end evidence;
-- Codex exact-head review evidence;
+- qualified worker end-to-end evidence;
+- independent exact-head review evidence;
 - parallel/drift-control evidence;
-- Antigravity official-CLI evidence;
-- ChatGPT planning-handoff evidence;
+- additional adapter evidence only if its use is approved and required;
+- provider-neutral planning-handoff evidence;
 - native-survival evidence;
 - CI/local exact-head verification status;
 - post-merge retest evidence;
 - known limitations/deferred non-goals.
 
 Completion claims without these artifacts are not completion evidence.
+
+
+## Ecosystem stage mapping and stop gate (2026-12-07)
+- E1-B: approved single native tool sandbox, <=3h / ¥20 existing aggregate budget; measure mobile-to-node task, cancel/disconnect, exact SHA, permissions, native escape. If adequate, STOP custom controller development.
+- E2: one real task using native run refs, independent evidence, waiting event only if repeated friction exists. Deduplicate events, revoke/cancel while waiting, restart/reconcile unknown outcome; do not replay unknown side effects. No second state store. No platform expansion.
+- E3: only when authorized, self-managed node heartbeat/lease/offline waiting/recovery; workspace isolation incl. filesystem/network policy; worktree is not sandbox.
+- E4: activity projections and memory/skills feedback only if observed benefit; E5 digital workforce requires original business gate. 30 days no real use or negative net savings -> freeze.
+All additions are candidate semantics, not new hard budget, schema promotion, implementation or E1 authorization. Owner issue, native run and evidence remain separate authorities.
