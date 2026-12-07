@@ -2,11 +2,11 @@
 
 Status: **conditional design roadmap; implementation NOT_RUN**
 
-> 2026-12-07 superseding direction: ecosystem E1-B native-first comparison and budget gate take precedence over historical P0–P9 product-specific examples and gate names. Named adapter test cases below are applicable only if that adapter is selected, not mandatory completion prerequisites. No E1 activation.
+> 2026-12-07 superseding direction: bounded native-first comparison and approved budget gate take precedence over historical P0–P9 product-specific examples and gate names. Named adapter test cases below are applicable only if that adapter is selected, not mandatory completion prerequisites. No implementation authorization.
 
 ## Objective
 
-Implement only the proven gaps in an owner-controlled, self-hosted-capable Agent Control Plane. Planner, controller, worker and independent reviewer are replaceable roles; every engineering task is isolated and reviewable by exact Git identity. Dots, Work and Codex Cloud are research-only and not dependencies. E1 remains READY/PAUSED.
+Implement only the proven gaps in an owner-controlled, self-hosted-capable Agent Control Plane. Planner, controller, worker and independent reviewer are replaceable roles; every engineering task is isolated and reviewable by exact Git identity. Dots, Work and Codex Cloud are research-only and not dependencies. Implementation remains unapproved.
 
 ## Requirement set
 
@@ -142,7 +142,7 @@ scope_violation_detected
 
 # P3 — First qualified native worker (historical Claude Code example)
 
-Select an approved native worker by actual E1-B evidence; official Claude Code headless behavior is only a historical adapter example.
+Select an approved native worker by actual native trial evidence; official Claude Code headless behavior is only a historical adapter example.
 
 Reference projects:
 
@@ -489,9 +489,9 @@ Final acceptance report must include:
 Completion claims without these artifacts are not completion evidence.
 
 
-## Ecosystem stage mapping and stop gate (2026-12-07)
-- E1-B: approved single native tool sandbox, <=3h / ¥20 existing aggregate budget; measure mobile-to-node task, cancel/disconnect, exact SHA, permissions, native escape. If adequate, STOP custom controller development.
-- E2: one real task using native run refs, independent evidence, waiting event only if repeated friction exists. Deduplicate events, revoke/cancel while waiting, restart/reconcile unknown outcome; do not replay unknown side effects. No second state store. No platform expansion.
-- E3: only when authorized, self-managed node heartbeat/lease/offline waiting/recovery; workspace isolation incl. filesystem/network policy; worktree is not sandbox.
-- E4: activity projections and memory/skills feedback only if observed benefit; E5 digital workforce requires original business gate. 30 days no real use or negative net savings -> freeze.
-All additions are candidate semantics, not new hard budget, schema promotion, implementation or E1 authorization. Owner issue, native run and evidence remain separate authorities.
+## Conditional validation and stop gate (2026-12-07)
+- First: approved single native tool sandbox within a predeclared budget; measure mobile-to-node task, cancel/disconnect, exact SHA, permissions, native escape. If adequate, STOP custom controller development.
+- Next: one real task using native run refs, independent evidence, waiting event only if repeated friction exists. Deduplicate events, revoke/cancel while waiting, restart/reconcile unknown outcome; do not replay unknown side effects. No second state store. No platform expansion.
+- Later: only when authorized, self-managed node heartbeat/lease/offline waiting/recovery; workspace isolation incl. filesystem/network policy; worktree is not sandbox.
+- Optional: activity projections and memory/skills feedback only if observed benefit; specialized business agents require separate evidence of demand. No repeated use or negative net savings -> freeze.
+All additions are candidate semantics, not new hard budget, schema promotion, implementation or implementation authorization. Owner issue, native run and evidence remain separate authorities.
